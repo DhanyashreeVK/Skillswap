@@ -1,0 +1,64 @@
+{% extends 'skills/base.html' %}
+
+{% block content %}
+
+<div style="max-width: 700px; margin: 30px auto; padding: 20px; border:1px solid #ddd; border-radius:8px;">
+
+    <!-- Skill Info -->
+    <h2 style="margin-bottom:10px;">{{ skill.title }}</h2>
+
+    <p><strong>Description:</strong> {{ skill.description }}</p>
+    <p><strong>Category:</strong> {{ skill.get_category_display }}</p>
+    <p><strong>Created by:</strong> {{ skill.creator.username }}</p>
+    <p><strong>Posted on:</strong> {{ skill.created_at|date:"F j, Y, g:i a" }}</p>
+
+    <!-- Image -->
+    {% if skill.image %}
+        <img src="{{ skill.image.url }}" alt="{{ skill.title }}" style="width:100%; max-width:400px; margin:15px 0; border-radius:5px;">
+    {% endif %}
+
+    <!-- Video -->
+    {% if skill.video %}
+        <div style="margin:15px 0;">
+            <video width="100%" controls>
+                <source src="{{ skill.video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    {% endif %}
+
+    <!-- Action Buttons -->
+    <div style="margin-top:15px;">
+        {% if user == skill.creator %}
+            <a href="{% url 'skill_update' skill.pk %}" 
+               style="padding:8px 12px; background:#3498db; color:white; border-radius:5px; text-decoration:none; margin-right:5px;">
+                Edit
+            </a>
+            <a href="{% url 'skill_delete' skill.pk %}" 
+               style="padding:8px 12px; background:#e74c3c; color:white; border-radius:5px; text-decoration:none;">
+                Delete
+            </a>
+        {% endif %}
+        <a href="{% url 'skill_create' %}" 
+           style="padding:8px 12px; background:#2ecc71; color:white; border-radius:5px; text-decoration:none; margin-left:5px;">
+            Add Skill
+        </a>
+    </div>
+
+    <!-- Comments Section -->
+    <div style="margin-top:30px;">
+        <h3>Comments ({{ skill.total_comments }})</h3>
+
+        {% for comment in skill.comments.all %}
+            <div style="border-bottom:1px solid #eee; padding:5px 0;">
+                <strong>{{ comment.user.username }}:</strong> {{ comment.content }}
+                <span style="color:#999; font-size:12px;">({{ comment.created_at|date:"M d, Y H:i" }})</span>
+            </div>
+        {% empty %}
+            <p>No comments yet.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

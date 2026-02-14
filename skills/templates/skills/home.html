@@ -1,0 +1,75 @@
+{% extends 'skills/base.html' %}
+
+{% block content %}
+
+<!-- Header Actions -->
+<div class="header-actions" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+    <h2>All Skills</h2>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'skill_create' %}" class="btn">+ Add Skill</a>
+    {% endif %}
+</div>
+
+<hr>
+
+<!-- Skills List -->
+<div class="skills-list">
+
+    {% for skill in skills %}
+        <div class="skill-card" style="border:1px solid #ddd; padding:15px; margin-bottom:20px; border-radius:8px;">
+
+            <!-- Title -->
+            <h3>
+                <a href="{% url 'skill_detail' skill.pk %}">
+                    {{ skill.title }}
+                </a>
+            </h3>
+
+            <!-- Creator -->
+            <p><strong>Posted by:</strong> {{ skill.creator.username }}</p>
+
+            <!-- Category -->
+            <p><strong>Category:</strong> {{ skill.get_category_display }}</p>
+
+            <!-- Description -->
+            <p>{{ skill.description|truncatechars:120 }}</p>
+
+            <!-- Image Preview -->
+            {% if skill.image %}
+                <img src="{{ skill.image.url }}" width="250" style="margin-top:10px; border-radius:5px;">
+            {% endif %}
+
+            <!-- Video Preview -->
+            {% if skill.video %}
+                <div style="margin-top:10px;">
+                    <video width="320" controls>
+                        <source src="{{ skill.video.url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            {% endif %}
+
+            <!-- Likes & Comments -->
+            <p style="margin-top:10px;">
+                👍 {{ skill.total_likes }} Likes |
+                💬 {{ skill.total_comments }} Comments
+            </p>
+
+            <!-- Edit/Delete buttons (only for creator) -->
+            {% if user == skill.creator %}
+                <div class="skill-actions" style="margin-top:10px;">
+                    <a href="{% url 'skill_update' skill.pk %}" class="btn">Edit</a>
+                    <a href="{% url 'skill_delete' skill.pk %}" class="btn btn-delete">Delete</a>
+                </div>
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+        <p>No skills yet! Start by adding one above.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

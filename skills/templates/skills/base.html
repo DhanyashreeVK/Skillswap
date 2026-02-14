@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap</title>
+    <!-- Link to your static CSS -->
+    <link rel="stylesheet" href="{% static 'skills/style.css' %}">
+</head>
+<body>
+
+    <!-- Header with Navigation -->
+    <header style="padding: 20px; text-align: center;">
+        <h1>SkillSwap Platform</h1>
+
+        <nav>
+            <!-- Use Django URL names to avoid hardcoding -->
+            <a href="{% url 'home' %}" class="btn">Home</a>
+            <a href="{% url 'skill_create' %}" class="btn">Add Skill</a>
+
+            {% if user.is_authenticated %}
+                <span>Welcome, {{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn">Login</a>
+                <a href="{% url 'signup' %}" class="btn">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- Main content area -->
+    <main style="padding: 20px; max-width: 1200px; margin: auto;">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>
